@@ -1,0 +1,20 @@
+name: Accessibility Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  # Allow manual trigger
+  workflow_dispatch:
+
+jobs:
+  check-accessibility:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check website accessibility
+        uses: ryuno2525/accessscore-action@v1
+        with:
+          url: https://example.com
+          threshold: 70
+          fail-on-violation: true
